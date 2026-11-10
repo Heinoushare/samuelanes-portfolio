@@ -10,9 +10,9 @@ import {
 import { pageMetadata } from "@/content/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Regen Braking Dynamics Modelling",
+  title: "Regen Braking Dynamics Modeling",
   description:
-    "Fitting a longitudinal braking model to Carnegie Mellon Racing vehicle logs to answer one question: how many newton-metres of regen buy one metre per second squared of deceleration?",
+    "Fitting a longitudinal braking model to Carnegie Mellon Racing vehicle logs to answer one question: how many newton-meters of regen buy one meter per second squared of deceleration?",
   image: regenDecelVsBps,
   path: "/projects/fsae/vehicle-dynamics",
 });
@@ -22,7 +22,7 @@ export default function RegenModelPage() {
     <article className="mx-auto max-w-3xl px-5 py-16">
       <ProjectHeader
         kicker="Carnegie Mellon Racing · Driverless Controls"
-        title="Regen Braking Dynamics Modelling"
+        title="Regen Braking Dynamics Modeling"
         outcome="Our drivers said they could feel regen slowing the car. I needed that in numbers, so I fitted a braking model to a season of vehicle logs. The answer came with a caveat I did not expect: in this dataset, regen and the brake pedal are 95% collinear, so the honest result is a range, not a number."
         meta="Oct 2026 · Pittsburgh, PA · Regenerative Braking Lead"
         stack="Python · NumPy · SciPy · pandas · asammdf · Matplotlib"
@@ -47,7 +47,7 @@ export default function RegenModelPage() {
           The team wants to shrink the pneumatic brakes on the next car and let
           regen take over part of the job. That is not a decision you can make
           on feel. It needs a number: how much deceleration do we get per
-          newton-metre of regen torque we ask for? Everything below is an
+          newton-meter of regen torque we ask for? Everything below is an
           attempt to answer that honestly, including the part where the data
           refuses to answer it cleanly.
         </p>
@@ -387,7 +387,7 @@ export default function RegenModelPage() {
             trusted on a track it has never seen, at speed, without handing the
             controller a corridor that does not exist. That is exactly what the{" "}
             <a
-              href="/projects/fsae/delaunay"
+              href="/projects/fsae/delaunay-v0"
               className="text-accent underline-offset-4 hover:underline"
             >
               Delaunay edge selection work

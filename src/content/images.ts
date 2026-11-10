@@ -8,6 +8,14 @@ import dlnGatesInterpolate from "../../assets/dln-gates-interpolate.png";
 import dlnMeshAfter from "../../assets/dln-mesh-after.jpg";
 import dlnMeshBefore from "../../assets/dln-mesh-before.jpg";
 import dlnMidlineReversal from "../../assets/dln-midline-reversal.jpg";
+import dlnEvalSuite from "../../assets/dln-eval-suite.png";
+import dlnRecChainsGrid from "../../assets/dln-rec-chains-grid.webp";
+import dlnRecTrack from "../../assets/dln-rec-track.webp";
+import dlnTrackDesigner from "../../assets/dln-track-designer.webp";
+import dlnTrackFoxgloveFail from "../../assets/dln-track-foxglove-fail.png";
+import dlnTrackFoxgloveGood from "../../assets/dln-track-foxglove-good.png";
+import dlnTrackHairpin from "../../assets/dln-track-hairpin.png";
+import dlnTrackTest from "../../assets/dln-track-test.jpg";
 import dlnTriangulation from "../../assets/dln-triangulation.jpg";
 import fsaeCar from "../../assets/fsae-car.jpg";
 import fsaeMap from "../../assets/fsae-map.png";
@@ -54,6 +62,14 @@ export {
   dlnMeshAfter,
   dlnMeshBefore,
   dlnMidlineReversal,
+  dlnEvalSuite,
+  dlnRecChainsGrid,
+  dlnRecTrack,
+  dlnTrackDesigner,
+  dlnTrackFoxgloveFail,
+  dlnTrackFoxgloveGood,
+  dlnTrackHairpin,
+  dlnTrackTest,
   dlnTriangulation,
   fsaeCar,
   fsaeMap,

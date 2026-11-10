@@ -3,6 +3,9 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import {
   dlnChainComparison,
+  dlnRecChainsGrid,
+  dlnRecTrack,
+  dlnTrackHairpin,
   fsaeCar,
   fsaeMap,
   regenDecelVsBps,
@@ -12,7 +15,7 @@ import { pageMetadata } from "@/content/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Carnegie Mellon Racing",
   description:
-    "Driverless controls and path planning work on Carnegie Mellon Racing's Formula SAE Electric car: regenerative braking strategy, longitudinal dynamics modelling, and Delaunay edge selection.",
+    "Driverless controls and path planning work on Carnegie Mellon Racing's Formula SAE Electric car: regenerative braking strategy, longitudinal dynamics modeling, and Delaunay edge selection.",
   image: fsaeCar,
   path: "/projects/fsae",
   type: "website",
@@ -24,7 +27,7 @@ const roles = [
     title: "Delaunay Edge Selection Lead",
     period: "Oct 2026 – present",
     summary:
-      "Own the step that turns perceived cone positions into the centreline the controller plans against, and the robustness of the selection that produces it.",
+      "Own the step that turns perceived cone positions into the centerline the controller plans against, and the robustness of the selection that produces it.",
   },
   {
     subteam: "Driverless Controls",
@@ -48,12 +51,46 @@ type Post = {
 
 const posts: Post[] = [
   {
-    href: "/projects/fsae/delaunay",
-    kicker: "Driverless Path Planning · Oct 2026",
-    title: "Delaunay Edge Selection",
+    href: "/projects/fsae/recursive-delaunay",
+    kicker: "Driverless Path Planning · Nov 2026",
+    title: "Recursive Delaunay",
     blurb:
-      "The path planner was pairing up the wrong cones and steering the car off line. Fixing it meant instrumenting the solver, correcting three geometric assumptions, and searching over whole paths instead of one edge at a time.",
-    status: "Sim-validated",
+      "The planner's most common failure was never considering the right path at all, and no amount of tuning the gate score fixed it. Branching over the opening gates and judging each by the chain it leads to cut backwards-running midlines by 42%.",
+    status: "Implemented",
+    skills: [
+      "C++",
+      "ROS 2",
+      "Search",
+      "Computational Geometry",
+      "Docker",
+    ],
+    image: dlnRecChainsGrid,
+    alt: "A grid of candidate midline chains the search considered for one frame, ordered by cost, with the selected one highlighted",
+  },
+  {
+    href: "/projects/fsae/delaunay-tests",
+    kicker: "Driverless Path Planning · Nov 2026",
+    title: "Testing the Path Planner",
+    blurb:
+      "The planner passed every check I had and still failed at track, because every check came from one simulated course. So I built a track designer that generates arbitrary geometry and a harness that scores the midline against known ground truth.",
+    status: "Unit Testing",
+    skills: [
+      "C++",
+      "Python",
+      "Test Infrastructure",
+      "ROS 2",
+      "Docker",
+    ],
+    image: dlnTrackHairpin,
+    alt: "Plot of a hairpin showing the planned path cutting inside the true centerline",
+  },
+  {
+    href: "/projects/fsae/delaunay-v0",
+    kicker: "Driverless Path Planning · Oct 2026",
+    title: "Delaunay V0",
+    blurb:
+      "The path planner was pairing up the wrong cones and steering the car off line. Fixing it meant instrumenting the solver, correcting three geometric assumptions, and searching over whole paths instead of one edge at a time — and then it failed on a real track.",
+    status: "Failed at track",
     skills: [
       "C++",
       "ROS 2",
@@ -68,9 +105,9 @@ const posts: Post[] = [
   {
     href: "/projects/fsae/vehicle-dynamics",
     kicker: "Driverless Controls · Oct 2026",
-    title: "Regen Braking Dynamics Modelling",
+    title: "Regen Braking Dynamics Modeling",
     blurb:
-      "Fitting a braking model to a season of vehicle logs to find out how much deceleration a newton-metre of regen actually buys. The answer is a range, and the reason why is the interesting part.",
+      "Fitting a braking model to a season of vehicle logs to find out how much deceleration a newton-meter of regen actually buys. The answer is a range, and the reason why is the interesting part.",
     status: "Analysis",
     skills: [
       "Python",

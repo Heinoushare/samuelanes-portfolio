@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ProjectHeader } from "@/components/ProjectHeader";
 import { Chapter, Formula, Result, Step } from "@/components/Story";
 import {
@@ -13,17 +14,20 @@ import {
   dlnMeshAfter,
   dlnMeshBefore,
   dlnMidlineReversal,
+  dlnTrackFoxgloveFail,
+  dlnTrackFoxgloveGood,
+  dlnTrackHairpin,
   dlnTriangulation,
 } from "@/content/images";
 import { pageMetadata } from "@/content/metadata";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Delaunay Edge Selection",
+  title: "Delaunay V0",
   description:
-    "Making the driverless path planner's midline extraction robust: finding why it chose wrong gates, fixing the geometry, and searching over whole paths instead of one edge at a time.",
+    "Making the driverless path planner's midline extraction robust in replay and simulation, then watching it fail on a real track — and finding out why one simulated course was never going to be enough.",
   image: dlnChainComparison,
-  path: "/projects/fsae/delaunay",
+  path: "/projects/fsae/delaunay-v0",
 });
 
 const attempts = [
@@ -40,11 +44,11 @@ export default function DelaunayPage() {
     <article className="mx-auto max-w-3xl px-5 py-10 sm:py-16">
       <ProjectHeader
         kicker="Carnegie Mellon Racing · Driverless Path Planning"
-        title="Delaunay Edge Selection"
-        outcome="The driverless car builds its path by pairing up cones into gates and driving through the middle of them. It was picking the wrong pairs often enough to steer the car off line. I made the selection robust, and in the process learned that the fix was geometry and search, not tuning."
+        title="Delaunay V0"
+        outcome="The driverless car builds its path by pairing up cones into gates and driving through the middle of them. It was picking the wrong pairs often enough to steer the car off line. I made the selection robust in replay and in simulation, and then we put it on the car at a real track, where it failed inside the first lap. This is what I built, and what the track taught me that the simulator could not."
         meta="Oct 2026 · Pittsburgh, PA · Delaunay Edge Selection Lead"
         stack="C++ · ROS 2 Humble · Linux · Docker · Foxglove · rosbag replay · Formula Student Driverless Simulator"
-        status="Validated in replay and sim"
+        status="Failed at track · Oct 2026"
       />
 
 
@@ -82,14 +86,14 @@ export default function DelaunayPage() {
         <p>
           A Formula Student driverless track is marked by cones. The car’s
           perception stack turns lidar returns into cone positions; the path
-          planner has to turn those positions into a drivable centreline,
+          planner has to turn those positions into a drivable centerline,
           ten times a second, with no map and no memory of the frame before.
         </p>
         <p>
           The approach is Delaunay triangulation. Triangulate the cone
           positions, and the edges of those triangles include the ones that
           span the track from one boundary to the other. Pick the right edges
-          and their midpoints trace the centreline. We call a chosen edge a{" "}
+          and their midpoints trace the centerline. We call a chosen edge a{" "}
           <strong>gate</strong>: two cones straddling the track, and the line
           between them that the car drives through. Gates are picked one at a
           time, each anchored to the one before, forming a{" "}
@@ -127,7 +131,7 @@ export default function DelaunayPage() {
           <figcaption className="mt-3 text-sm text-muted">
             Every edge has a midpoint. Choose the right subset, in the right
             order, and interpolating through those midpoints gives the
-            centreline the controller follows.
+            centerline the controller follows.
           </figcaption>
         </figure>
       </div>
@@ -135,7 +139,7 @@ export default function DelaunayPage() {
       <section className="mt-10 space-y-4 text-[17px] leading-relaxed text-ink/90">
         <p>
           Two assumptions hold this up, and both are deliberate. The node runs
-          without cone colours, because perception cannot yet supply them
+          without cone colors, because perception cannot yet supply them
           reliably, and it assumes the track width falls within a known range,
           which the competition rules guarantee. Everything below is built on
           the previous Delaunay framework rather than replacing it.
@@ -209,8 +213,8 @@ export default function DelaunayPage() {
           <p>
             I published which attempt won on every frame, and every candidate
             edge each attempt had considered, on its own topic. I also made the
-            debug colours distinguish chain steps properly, since the bags had
-            been recorded with more steps than there were colours, so step 3
+            debug colors distinguish chain steps properly, since the bags had
+            been recorded with more steps than there were colors, so step 3
             was being drawn identically to step 0.
           </p>
           <p>
@@ -222,7 +226,7 @@ export default function DelaunayPage() {
           </p>
         </Step>
 
-        <Step label="Measured Behaviour">
+        <Step label="Measured Behavior">
           <p>
             On 345 frames of recorded cone data, the strict attempt handled 78%
             of frames and the rest fell through to looser ones, including two
@@ -248,15 +252,15 @@ export default function DelaunayPage() {
         <figure className="mt-8">
           <Image
             src={dlnCandidatesByStep}
-            alt="Visualiser frame with candidate edges coloured by which chain step they were legal at, and the published midline in cyan"
+            alt="Visualiser frame with candidate edges colored by which chain step they were legal at, and the published midline in cyan"
             className="h-auto w-full border border-line"
           />
           <figcaption className="mt-3 text-sm text-muted">
             The view I did not have when I started: every edge the solver
-            considered, coloured by which step of the chain it was legal at,
+            considered, colored by which step of the chain it was legal at,
             with the published midline in cyan. Before this, an edge legal at
             several steps was drawn only once, and steps past the third reused
-            colours already on screen.
+            colors already on screen.
           </figcaption>
         </figure>
       </Chapter>
@@ -290,7 +294,7 @@ export default function DelaunayPage() {
             previous gate’s midpoint. Several steps into a chain, the car’s
             origin is the wrong place to be asking the question from. On one
             burst of frames, a wrong edge qualified by four to nine
-            centimetres.
+            centimeters.
           </p>
           <p>
             <strong>The last-resort attempt gives up the one rule that
@@ -552,7 +556,7 @@ export default function DelaunayPage() {
           <p>
             In the simulator that is exactly the failure I kept seeing: coming
             out of a turn, the first gate the car picks is sometimes a pair of
-            same-coloured cones on the outside of the corner, running parallel
+            same-colored cones on the outside of the corner, running parallel
             to the track instead of across it. It corrects a frame or two
             later, but by then the controller has already acted on it.
           </p>
@@ -601,7 +605,7 @@ export default function DelaunayPage() {
           </p>
           <p>
             The defaults are set so that one root candidate reproduces the old
-            greedy behaviour exactly. I verified that: with the search enabled
+            greedy behavior exactly. I verified that: with the search enabled
             but set to a single root, the output is byte-identical to the
             previous code across all 345 frames. Nobody has to trust the new
             path to run the node.
@@ -641,7 +645,7 @@ export default function DelaunayPage() {
           </p>
           <p>
             A useful way to make latency legible: at 10 m/s, 10 ms of planning
-            delay is 10 cm of travel. Two milliseconds is two centimetres.
+            delay is 10 cm of travel. Two milliseconds is two centimeters.
           </p>
         </Step>
 
@@ -674,23 +678,23 @@ export default function DelaunayPage() {
       </Chapter>
 
       <Chapter
-        id="colour"
+        id="color"
         number="05"
         context="Interface · Building ahead of perception"
-        title="Cone Colour Support"
+        title="Cone Color Support"
       >
         <Step label="Rationale">
           <p>
             Cones are blue on one side of the track and yellow on the other, so
-            a gate joining two cones of the same colour is definitionally
-            wrong. We do not yet get reliable colours from perception, so the
-            node runs colourless today. But when colours arrive, the same
+            a gate joining two cones of the same color is definitionally
+            wrong. We do not yet get reliable colors from perception, so the
+            node runs colorless today. But when colors arrive, the same
             algorithm gets strictly better, and in the meantime we will want to
             run both ways for testing.
           </p>
           <p>
             So I built the node to accept either input: an explicit mode
-            selects between the colourless and coloured message types, with a
+            selects between the colorless and colored message types, with a
             shared code path underneath. The alternative on the table was a
             small bridge node to convert between message types, which I
             rejected as the kind of thing that stays in the system forever.
@@ -699,21 +703,21 @@ export default function DelaunayPage() {
 
         <Step label="Implementation">
           <p>
-            I kept the colour rule a hard filter rather than another weighted
+            I kept the color rule a hard filter rather than another weighted
             cost: reject an edge only when both endpoints have the same{" "}
-            <em>known</em> colour. Blue with unknown, orange with anything, and
+            <em>known</em> color. Blue with unknown, orange with anything, and
             unknown with unknown all survive. Applied once, immediately after
-            triangulation, since colour does not depend on chain state.
+            triangulation, since color does not depend on chain state.
           </p>
           <p>
-            It also closes the worst failure mode: with colours on, even the
+            It also closes the worst failure mode: with colors on, even the
             last-resort attempt can no longer join two cones on the same
             boundary.
           </p>
           <p>
             One scoping decision I am glad I made: this node identifies no
-            colours of its own and I left it that way. It does edge selection.
-            Having it also guess at cone colours would have blurred what it is
+            colors of its own and I left it that way. It does edge selection.
+            Having it also guess at cone colors would have blurred what it is
             responsible for.
           </p>
         </Step>
@@ -781,88 +785,175 @@ export default function DelaunayPage() {
         </div>
       </section>
 
+      <section
+        id="track"
+        className="mt-20 scroll-mt-20 border-t border-line pt-10"
+      >
+        <h2 className="font-serif text-2xl text-ink">Taking It to the Track</h2>
+        <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-ink/90">
+          <p>
+            Everything above this line was written before the car ran. On 25
+            October we put the planner on the car for the first time, on a
+            cone course laid out in a parking lot. It failed inside the first
+            lap.
+          </p>
+        </div>
+
+        <figure className="mt-8">
+          <div className="aspect-video overflow-hidden border border-line bg-ink">
+            <iframe
+              title="The planner failing at a hairpin during track testing"
+              src={site.links.delaunayTrackEmbed}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            The car entering a hairpin. The planner stops producing a corridor
+            that turns, and the car carries straight on through the cones.
+          </figcaption>
+        </figure>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <figure>
+            <Image
+              src={dlnTrackFoxgloveGood}
+              alt="Foxglove view of the solver picking a chain of eight gates at a cost of -18.8"
+              className="h-auto w-full border border-line bg-ink"
+            />
+            <figcaption className="mt-3 text-sm text-muted">
+              A healthy frame. The chain search wins with eight gates reaching
+              12.3 m ahead, at a cost of &minus;18.8, and the runner-up is a
+              close, sensible alternative.
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={dlnTrackFoxgloveFail}
+              alt="Foxglove view of the solver picking a single gate at a cost of 84.1"
+              className="h-auto w-full border border-line bg-ink"
+            />
+            <figcaption className="mt-3 text-sm text-muted">
+              The same solver with too few usable cones. One gate, a cost of
+              84.1, and a 15.3 m &ldquo;path&rdquo; that is a single straight
+              line into empty space. Nothing legal was available and it took
+              the least bad thing on offer.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure className="mt-10">
+          <Image
+            src={dlnTrackHairpin}
+            alt="Plot of a hairpin: cone positions, both track boundaries, and the centerline between them"
+            className="h-auto w-full border border-line bg-white"
+          />
+          <figcaption className="mt-3 text-sm text-muted">
+            The shape of the problem: a hairpin with its cone positions, the
+            two boundaries they define, and the true centerline through the
+            middle. Inside a corner this tight, a gate spanning the track is
+            barely distinguishable from a gate running along it, and the
+            loose cones outside the boundaries are the kind of noise the
+            solver has to ignore while telling the two apart.
+          </figcaption>
+        </figure>
+      </section>
+
       <section className="mt-20 border-t border-line pt-10">
-        <h2 className="font-serif text-2xl text-ink">Status and Results</h2>
+        <h2 className="font-serif text-2xl text-ink">What Went Wrong</h2>
         <p className="mt-4 text-[17px] leading-relaxed text-ink/90">
-          Measured on the same recorded session, main branch against this work:
+          Three failure modes, none of which the simulator had ever shown me:
         </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-y border-line text-left text-muted">
-                <th className="py-2 pr-4 font-normal">Metric</th>
-                <th className="py-2 pr-4 font-normal">Before</th>
-                <th className="py-2 font-normal">After</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-line/60">
-                <td className="py-2 pr-4">Frames with a kinked path</td>
-                <td className="py-2 pr-4">1</td>
-                <td className="py-2">0</td>
-              </tr>
-              <tr className="border-b border-line/60">
-                <td className="py-2 pr-4">Gates per frame</td>
-                <td className="py-2 pr-4">2.51</td>
-                <td className="py-2">4.52</td>
-              </tr>
-              <tr className="border-b border-line/60">
-                <td className="py-2 pr-4">Path reach (median)</td>
-                <td className="py-2 pr-4">8.0 m</td>
-                <td className="py-2">12.3 m</td>
-              </tr>
-              <tr className="border-b border-line/60">
-                <td className="py-2 pr-4">Frames handled by the strict attempt</td>
-                <td className="py-2 pr-4">~76%</td>
-                <td className="py-2">100%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-8 space-y-4 text-[17px] leading-relaxed text-ink/90">
-          <h3 className="font-serif text-xl text-ink">Limitations</h3>
+        <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink/90">
           <p>
-            None of this has been measured against ground truth. Recorded
-            sessions have no reference centreline, so every number above is a
-            proxy: kinks, reversals, which attempt won, how far the path
-            reaches. More gates and more reach are good signs, not quality
-            measurements.
+            <strong>Hairpins.</strong> A tight corner brings cones from both
+            boundaries close together, and at that spacing a gate that spans
+            the track looks very much like a gate that runs along it. The
+            scoring had no reliable way to tell them apart.
           </p>
           <p>
-            The lookahead figure, 8.0 m to 12.3 m, is measured. My estimate
-            that grossly wrong frames are roughly three times rarer is an
-            estimate, extrapolated from the mechanism rather than counted, and
-            I would not defend it as anything more.
+            <strong>Parallel track sections.</strong> Where the course doubles
+            back on itself, the nearest cone to a boundary cone can belong to a
+            different part of the track entirely. The triangulation happily
+            connects them, and the solver has no notion that they are not
+            neighbours.
           </p>
           <p>
-            The one quantity measured in metres of path error comes from
-            synthetic tracks with a known centreline, and it found something
-            worth knowing: selection quality falls apart between 7 m and 5 m of
-            corner radius, where invalid gates jump from about zero to 16% and
-            path error triples. Formula Student’s minimum corner radius sits
-            inside that band.
-          </p>
-        </div>
-
-        <div className="mt-8 space-y-4 text-[17px] leading-relaxed text-ink/90">
-          <h3 className="font-serif text-xl text-ink">Next Steps</h3>
-          <p>
-            Everything above is replay and simulation. The track is the real
-            test, and this has yet to run on the car.
+            <strong>Changing track widths.</strong> The solver scores candidate
+            gates against an assumed track width, and a course does not have
+            one. It has a width at each point along it, and that width changes
+            as you drive. Any fixed target narrow enough to be useful is wrong
+            somewhere on the lap. The one track I had tested on was a constant
+            width throughout, so this never cost me anything until it did.
           </p>
           <p>
-            Two things I know are still missing. The node remains memoryless,
-            and carrying the previous frame’s path forward is the single
-            biggest remaining lever, since it would turn a four-frame burst of
-            bad gates into a four-frame disagreement with something known to
-            have been good. And the long cross-corner diagonal, the failure
-            that started all of this, is best attacked by penalising sudden
-            changes in gate width from one gate to the next, which I have
-            specified and not yet built.
+            The honest version of all three fits in one sentence: I validated
+            on a single simulated track. Every number in the table above was
+            measured on recorded sessions and simulator runs of one course
+            layout, and one course layout cannot tell you which of your
+            assumptions are assumptions.
           </p>
         </div>
       </section>
+
+      <section className="mt-20 border-t border-line pt-10">
+        <h2 className="font-serif text-2xl text-ink">What I Took From It</h2>
+        <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-ink/90">
+          <p>
+            The version of this page written before the track test closed on
+            two notes:
+          </p>
+          <blockquote className="border-l-2 border-accent pl-5 text-ink/80">
+            <p>
+              Everything above is replay and simulation. The track is the real
+              test, and this has yet to run on the car.
+            </p>
+            <p className="mt-3">
+              &hellip; the long cross-corner diagonal, the failure that started
+              all of this, is best attacked by penalizing sudden changes in
+              gate width from one gate to the next, which I have specified and
+              not yet built.
+            </p>
+          </blockquote>
+          <p>
+            I was right on both counts, and being right did not help me. The
+            second note describes the exact fix the track went on to demand. I
+            had identified the problem, written it down, and shipped without
+            it, because the only track available to me never once punished me
+            for leaving it out.
+          </p>
+          <p>
+            So the lesson is not really about Delaunay. It is that I had no way
+            of finding out I was wrong. I could make the planner better and I
+            could measure that it had got better, but every measurement I had
+            came from the same source as the mistake. Proxies like gate count
+            and path reach go up whether or not the path is correct, and I had
+            no ground truth to check them against.
+          </p>
+          <p>
+            Before writing V1, I stopped and built the thing that should have
+            existed first: a track designer that can generate arbitrary course
+            geometry, and a harness that scores the planner&rsquo;s midline
+            against a known centerline on every one of those courses.{" "}
+            <Link
+              href="/projects/fsae/delaunay-tests"
+              className="text-accent underline-offset-4 hover:underline"
+            >
+              That work is here
+            </Link>
+            , and what it made possible is{" "}
+            <Link
+              href="/projects/fsae/recursive-delaunay"
+              className="text-accent underline-offset-4 hover:underline"
+            >
+              here
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
     </article>
   );
 }

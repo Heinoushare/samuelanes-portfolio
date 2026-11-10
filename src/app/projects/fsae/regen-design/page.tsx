@@ -143,7 +143,7 @@ export default function OnePedalRegenPage() {
           Motor RPM also clamps negatives to zero, so rolling backwards gives
           k = 0 and no regen. The clamp sits inside the k calculation
           deliberately: a NaN or infinite speed collapses to k = 0, which is
-          today’s behaviour, instead of collapsing to full regen.
+          today’s behavior, instead of collapsing to full regen.
         </p>
       </section>
 
