@@ -10,6 +10,7 @@ import {
   fsaeMap,
   regenDecelVsBps,
 } from "@/content/images";
+import { Timeline } from "@/components/Timeline";
 import { pageMetadata } from "@/content/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -171,6 +172,16 @@ export default function FsaeIndexPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mt-16 border-t border-line pt-10">
+        <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
+          Where this sits
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          Every skill or team that set off work of its own, and what came out of each. The highlighted node is this page.
+        </p>
+        <Timeline className="mt-8" active={{ trunkId: "cmr" }} />
       </section>
 
       <section className="mt-16 border-t border-line pt-10">

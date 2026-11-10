@@ -7,6 +7,7 @@ import {
   sabacc,
   sailboatWater,
 } from "@/content/images";
+import { Timeline } from "@/components/Timeline";
 import { coursework, site, skills } from "@/content/site";
 
 const contacts = [
@@ -125,6 +126,9 @@ export default function Home() {
         <h2 className="mb-8 font-serif text-3xl text-ink sm:text-4xl">
           Engineering Experience
         </h2>
+
+        <Timeline className="mb-14" />
+
         <Link href="/projects/fsae" className="group block">
           <figure className="overflow-hidden border border-line bg-card">
             <Image

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { Timeline } from "@/components/Timeline";
 import { fsaeCar, ftcPits, sabacc, sailboatWater } from "@/content/images";
 import { pageMetadata } from "@/content/metadata";
 
@@ -115,6 +116,16 @@ export default function ProjectsIndexPage() {
           not work, and what the numbers say.
         </p>
       </header>
+
+      <section className="mt-16 border-t border-line pt-10">
+        <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
+          Where this sits
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          Every skill or team that set off work of its own, and what came out of each. The highlighted node is this page.
+        </p>
+        <Timeline className="mt-8" active={{}} />
+      </section>
 
       <div className="mt-14 grid gap-10 md:grid-cols-2">
         {areas.map((area) => (
