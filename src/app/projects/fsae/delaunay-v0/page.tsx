@@ -48,7 +48,7 @@ export default function DelaunayPage() {
         outcome="The driverless car builds its path by pairing up cones into gates and driving through the middle of them. It was picking the wrong pairs often enough to steer the car off line. I made the selection robust in replay and in simulation, and then we put it on the car at a real track, where it failed inside the first lap. This is what I built, and what the track taught me that the simulator could not."
         meta="Oct 2026 · Pittsburgh, PA · Delaunay Edge Selection Lead"
         stack="C++ · ROS 2 Humble · Linux · Docker · Foxglove · rosbag replay · Formula Student Driverless Simulator"
-        status="Failed at track · Oct 2026"
+        status="Revised after Track Testing · Oct 2026"
       />
 
 

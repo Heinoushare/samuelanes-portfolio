@@ -198,6 +198,129 @@ export const timeline: TimelineTrunk[] = [
   },
 ];
 
+/* ------------------------------------------------- per-project timelines -- */
+
+/**
+ * A detailed timeline for a single project, shown on that project's own page
+ * in place of the whole tree.
+ *
+ * Where the tree answers "what did this lead to", this answers "how did it
+ * actually go" — write-ups and the track tests between them, interleaved in
+ * the order they happened. Only projects with enough history to be worth
+ * charting get one; the rest fall back to no timeline at all.
+ */
+
+export type ProjectTimelineNode = {
+  id: string;
+  /** Short label for the diagram. */
+  label: string;
+  /** Full title, for tooltips and assistive text. Defaults to `label`. */
+  title?: string;
+  /**
+   * Present when there is a write-up behind this node. A node without one is
+   * an event on the line rather than a document, and renders unlinked.
+   */
+  href?: string;
+  /** Display date. Omitted when the date is not yet settled. */
+  date?: string;
+};
+
+export type ProjectTimelineBranch = {
+  id: string;
+  label: string;
+  nodes: ProjectTimelineNode[];
+};
+
+/** Keyed by trunk id, so a project page looks up its own detail. */
+export const projectTimelines: Record<string, ProjectTimelineBranch[]> = {
+  cmr: [
+    {
+      id: "regen",
+      label: "Regen",
+      nodes: [
+        {
+          id: "regen-design",
+          label: "Control Design",
+          title: "Regenerative Braking Control Design",
+          href: "/projects/fsae/regen-design",
+          date: "Sept 2026",
+        },
+        {
+          id: "regen-test-0926",
+          label: "Track Testing",
+          title: "Track test, 26 September 2026",
+          date: "Sept 26, 2026",
+        },
+        {
+          id: "regen-test-1003",
+          label: "Track Testing",
+          title: "Track test, 3 October 2026",
+          date: "Oct 3, 2026",
+        },
+        {
+          id: "vehicle-dynamics",
+          label: "Dynamics Modeling",
+          title: "Regen Braking Dynamics Modeling",
+          href: "/projects/fsae/vehicle-dynamics",
+          date: "Oct 2026",
+        },
+      ],
+    },
+    {
+      id: "delaunay",
+      label: "Delaunay",
+      nodes: [
+        {
+          id: "delaunay-v0",
+          label: "V0",
+          title: "Delaunay V0",
+          href: "/projects/fsae/delaunay-v0",
+          date: "Oct 2026",
+        },
+        {
+          id: "delaunay-test-1025",
+          label: "Track Testing",
+          title: "Track test, 25 October 2026",
+          date: "Oct 25, 2026",
+        },
+        {
+          id: "delaunay-tests",
+          label: "Testing the Path Planner",
+          title: "Testing the Path Planner",
+          href: "/projects/fsae/delaunay-tests",
+          date: "Oct–Nov 2026",
+        },
+        {
+          id: "recursive-delaunay",
+          label: "Recursive Delaunay",
+          title: "Recursive Delaunay",
+          href: "/projects/fsae/recursive-delaunay",
+          date: "Nov 2026",
+        },
+        {
+          id: "delaunay-test-1121",
+          label: "Track Testing",
+          title: "Track test, 21 November 2026",
+          date: "Nov 21, 2026",
+        },
+        {
+          id: "delaunay-rewrite",
+          label: "Delaunay Rewrite",
+          title: "Delaunay Rewrite",
+        },
+      ],
+    },
+  ],
+};
+
+/** The detailed timeline for a trunk, when it has one worth showing. */
+export function projectTimelineFor(
+  trunkId: string,
+): ProjectTimelineBranch[] | undefined {
+  const branches = projectTimelines[trunkId];
+  return branches && branches.length > 0 ? branches : undefined;
+}
+
 export type TimelineActive = {
   /** The trunk whose subtree contains the current page, if any. */
   trunkId?: string;

@@ -10,7 +10,7 @@ import {
   fsaeMap,
   regenDecelVsBps,
 } from "@/content/images";
-import { Timeline } from "@/components/Timeline";
+import { ProjectTimeline } from "@/components/ProjectTimeline";
 import { pageMetadata } from "@/content/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -91,7 +91,7 @@ const posts: Post[] = [
     title: "Delaunay V0",
     blurb:
       "The path planner was pairing up the wrong cones and steering the car off line. Fixing it meant instrumenting the solver, correcting three geometric assumptions, and searching over whole paths instead of one edge at a time — and then it failed on a real track.",
-    status: "Failed at track",
+    status: "Revised after Track Testing",
     skills: [
       "C++",
       "ROS 2",
@@ -176,12 +176,12 @@ export default function FsaeIndexPage() {
 
       <section className="mt-16 border-t border-line pt-10">
         <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
-          Where this sits
+          How This Went
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-muted">
-          Every skill or team that set off work of its own, and what came out of each. The highlighted node is this page.
+          Both workstreams in the order they happened — the write-ups, and the track tests that decided what came next.
         </p>
-        <Timeline className="mt-8" active={{ trunkId: "cmr" }} />
+        <ProjectTimeline className="mt-8" trunkId="cmr" />
       </section>
 
       <section className="mt-16 border-t border-line pt-10">

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { Timeline } from "@/components/Timeline";
 import { sailboatWater, timerV2 } from "@/content/images";
 import { pageMetadata } from "@/content/metadata";
 import { site } from "@/content/site";
@@ -96,16 +95,6 @@ export default function EmbeddedIndexPage() {
           fit, sensors that behave differently in every room, and structures
           that have to survive being used.
         </p>
-      </section>
-
-      <section className="mt-16 border-t border-line pt-10">
-        <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
-          Where this sits
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted">
-          Every skill or team that set off work of its own, and what came out of each. The highlighted node is this page.
-        </p>
-        <Timeline className="mt-8" active={{ trunkId: "arduino" }} />
       </section>
 
       <section className="mt-16 border-t border-line pt-10">

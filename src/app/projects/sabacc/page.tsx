@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { Timeline } from "@/components/Timeline";
 import {
   sabaccArchitecture,
   sabaccMobile,
@@ -201,16 +200,6 @@ export default function SabaccPage() {
             Players can choose card designs, table themes, and dark mode.
           </figcaption>
         </figure>
-      </section>
-
-      <section className="mt-16 border-t border-line pt-10">
-        <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
-          Where this sits
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted">
-          Every skill or team that set off work of its own, and what came out of each. The highlighted node is this page.
-        </p>
-        <Timeline className="mt-8" active={{ trunkId: "sabacc" }} />
       </section>
 
     </article>
