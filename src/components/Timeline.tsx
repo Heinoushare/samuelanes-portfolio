@@ -8,15 +8,26 @@ import {
 } from "@/content/timeline";
 
 /**
- * Design A — vertical spine, branches to the right.
+ * The timeline has two layouts over one data model, chosen by CSS alone.
  *
- * Reads like `git log --graph`: one continuous trunk line down the left, a
- * horizontal tick out to each branch, and multi-node branches chaining
- * left to right in the order the work happened. Already a column, so it
- * needs no separate mobile layout.
+ * Wide and landscape (the `rail` variant, defined in globals.css): a
+ * horizontal rail running left to right with the trunk nodes on it and every
+ * branch lifting into its own lane above — a map, meant to be taken in at a
+ * glance, with density visible as lane count.
+ *
+ * Everywhere else: a vertical spine that reads like `git log --graph`, one
+ * continuous trunk down the left with a tick out to each branch. It is
+ * already a column, so it reflows to any width without a special case.
+ *
+ * Both markups render; `display: none` hides one, which also removes it from
+ * the accessibility tree, so only one set of links is ever exposed. Switching
+ * in CSS rather than JS keeps this a server component and avoids a layout
+ * flash on first paint.
  */
 
-function NodePill({
+/* ---------------------------------------------------------------- spine -- */
+
+function SpineNode({
   node,
   isActive,
   isTrunkOfActive,
@@ -45,7 +56,7 @@ function NodePill({
   );
 }
 
-function Branch({
+function SpineBranch({
   branch,
   active,
   trunkIsActive,
@@ -67,10 +78,7 @@ function Branch({
             <span className="mr-0 text-xs uppercase tracking-[0.12em] text-muted">
               {branch.label}
             </span>
-            <span
-              aria-hidden
-              className="mx-2 w-3 border-t border-line sm:w-4"
-            />
+            <span aria-hidden className="mx-2 w-3 border-t border-line sm:w-4" />
           </>
         ) : null}
         {branch.nodes.map((node, i) => (
@@ -81,7 +89,7 @@ function Branch({
                 className="mx-1.5 w-3 border-t border-line sm:mx-2 sm:w-4"
               />
             ) : null}
-            <NodePill
+            <SpineNode
               node={node}
               isActive={active.nodeId === node.id}
               isTrunkOfActive={trunkIsActive}
@@ -93,7 +101,7 @@ function Branch({
   );
 }
 
-function Trunk({
+function SpineTrunk({
   trunk,
   active,
   isLast,
@@ -136,9 +144,7 @@ function Trunk({
         <span
           className={[
             "font-serif text-xl leading-none transition-colors",
-            trunkIsActive
-              ? "text-accent"
-              : "text-ink group-hover:text-accent",
+            trunkIsActive ? "text-accent" : "text-ink group-hover:text-accent",
           ].join(" ")}
         >
           {trunk.label}
@@ -150,7 +156,7 @@ function Trunk({
       {trunk.branches.length > 0 ? (
         <ul className="mt-3 space-y-2.5">
           {trunk.branches.map((branch) => (
-            <Branch
+            <SpineBranch
               key={branch.id}
               branch={branch}
               active={active}
@@ -162,6 +168,179 @@ function Trunk({
     </li>
   );
 }
+
+function Spine({ active }: { active: TimelineActive }) {
+  return (
+    <ol className="relative">
+      {timeline.map((trunk, i) => (
+        <SpineTrunk
+          key={trunk.id}
+          trunk={trunk}
+          active={active}
+          isLast={i === timeline.length - 1}
+        />
+      ))}
+    </ol>
+  );
+}
+
+/* ----------------------------------------------------------------- rail -- */
+
+const LANE_H = 38; // vertical pitch between branch lanes
+
+function RailNode({
+  node,
+  isActive,
+}: {
+  node: TimelineNode;
+  isActive: boolean;
+}) {
+  return (
+    <Link
+      href={node.href}
+      aria-current={isActive ? "page" : undefined}
+      title={`${node.title} · ${node.period}`}
+      className={[
+        "inline-flex shrink-0 whitespace-nowrap border px-2 py-0.5 text-[13px] transition-colors",
+        isActive
+          ? "border-accent bg-accent/10 text-accent"
+          : "border-line bg-card text-ink/90 hover:border-accent hover:text-accent",
+      ].join(" ")}
+    >
+      {node.label}
+    </Link>
+  );
+}
+
+function RailTrunk({
+  trunk,
+  active,
+  laneCount,
+  isLast,
+}: {
+  trunk: TimelineTrunk;
+  active: TimelineActive;
+  laneCount: number;
+  isLast: boolean;
+}) {
+  const trunkIsActive = active.trunkId === trunk.id;
+  const aboveHeight = laneCount * LANE_H;
+
+  return (
+    <div className="relative flex shrink-0 flex-col">
+      {/* Lanes above the rail. These are in normal flow so the widest lane
+          sets the column width; only the risers are positioned. */}
+      <div
+        className="flex flex-col-reverse justify-start"
+        style={{ height: aboveHeight }}
+      >
+        {trunk.branches.map((branch, laneIndex) => (
+          <div
+            key={branch.id}
+            className="relative flex items-center gap-1.5"
+            style={{ height: LANE_H }}
+          >
+            {/* riser from this lane down to the rail */}
+            <span
+              aria-hidden
+              className="absolute left-[5px] w-px bg-line"
+              style={{ top: "50%", height: laneIndex * LANE_H + LANE_H / 2 + 6 }}
+            />
+            <span aria-hidden className="w-5 border-t border-line" />
+            {branch.label ? (
+              <>
+                <span className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-muted">
+                  {branch.label}
+                </span>
+                <span aria-hidden className="w-3 border-t border-line" />
+              </>
+            ) : null}
+            {branch.nodes.map((node, i) => (
+              <span key={node.id} className="flex items-center">
+                {i > 0 ? (
+                  <span aria-hidden className="w-3 border-t border-line" />
+                ) : null}
+                <RailNode node={node} isActive={active.nodeId === node.id} />
+              </span>
+            ))}
+            {/* keeps a gap before the next column; the last column needs no
+                trailing gap, and without this the rail overflows its
+                container by exactly this much at the 64rem breakpoint */}
+            {!isLast ? <span aria-hidden className="w-8 shrink-0" /> : null}
+          </div>
+        ))}
+      </div>
+
+      {/* the rail itself */}
+      <div className="relative flex h-3 items-center">
+        <span
+          aria-hidden
+          className={[
+            "absolute left-0 h-full border-t border-line",
+            isLast ? "w-[11px]" : "w-full",
+          ].join(" ")}
+          style={{ top: "50%" }}
+        />
+        <span
+          aria-hidden
+          className={[
+            "relative z-10 h-[11px] w-[11px] rounded-full border-2 bg-paper",
+            trunkIsActive ? "border-accent" : "border-muted",
+          ].join(" ")}
+        />
+      </div>
+
+      {/* trunk label under the rail */}
+      <div className={["mt-2", isLast ? "" : "pr-10"].join(" ")}>
+        <Link
+          href={trunk.href}
+          aria-current={trunkIsActive && !active.nodeId ? "page" : undefined}
+          className="group block"
+        >
+          <span
+            className={[
+              "whitespace-nowrap font-serif text-lg leading-none transition-colors",
+              trunkIsActive ? "text-accent" : "text-ink group-hover:text-accent",
+            ].join(" ")}
+          >
+            {trunk.label}
+          </span>
+          <span className="mt-1 block whitespace-nowrap text-[11px] text-muted">
+            {trunk.period}
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Rail({ active }: { active: TimelineActive }) {
+  // every column reserves the same height above the rail, so the rail is level
+  const laneCount = Math.max(
+    1,
+    ...timeline.map((trunk) => trunk.branches.length),
+  );
+
+  return (
+    // The rail only renders where it fits, so this scrolls in practice only if
+    // the timeline grows wider than the content column later on.
+    <div className="-mx-5 overflow-x-auto px-5 pb-1">
+      <div className="flex w-max items-end gap-0">
+        {timeline.map((trunk, i) => (
+          <RailTrunk
+            key={trunk.id}
+            trunk={trunk}
+            active={active}
+            laneCount={laneCount}
+            isLast={i === timeline.length - 1}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------- exported -- */
 
 export function Timeline({
   active = {},
@@ -175,16 +354,12 @@ export function Timeline({
       aria-label="Project timeline"
       className={["not-prose", className].filter(Boolean).join(" ")}
     >
-      <ol className="relative">
-        {timeline.map((trunk, i) => (
-          <Trunk
-            key={trunk.id}
-            trunk={trunk}
-            active={active}
-            isLast={i === timeline.length - 1}
-          />
-        ))}
-      </ol>
+      <div className="rail:hidden">
+        <Spine active={active} />
+      </div>
+      <div className="hidden rail:block">
+        <Rail active={active} />
+      </div>
     </nav>
   );
 }
