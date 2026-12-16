@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 type LinkItem = { href: string; label: string; external?: boolean };
@@ -5,6 +7,7 @@ type LinkItem = { href: string; label: string; external?: boolean };
 export function ProjectHeader({
   kicker,
   title,
+  titleImage,
   outcome,
   meta,
   stack,
@@ -13,6 +16,8 @@ export function ProjectHeader({
 }: {
   kicker: string;
   title: string;
+  /** Shown in place of the typeset title. `title` is still the accessible name. */
+  titleImage?: StaticImageData;
   outcome: string;
   meta: string;
   stack: string;
@@ -22,9 +27,20 @@ export function ProjectHeader({
   return (
     <header className="border-b border-line pb-8 sm:pb-10">
       <p className="text-xs uppercase tracking-[0.14em] text-muted">{kicker}</p>
-      <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-5xl">
-        {title}
-      </h1>
+      {titleImage ? (
+        <h1 className="mt-4">
+          <Image
+            src={titleImage}
+            alt={title}
+            priority
+            className="h-auto w-56 sm:w-72"
+          />
+        </h1>
+      ) : (
+        <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-5xl">
+          {title}
+        </h1>
+      )}
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/90 sm:mt-5 sm:text-lg">
         {outcome}
       </p>

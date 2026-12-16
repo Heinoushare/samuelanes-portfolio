@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Timeline } from "@/components/Timeline";
-import { fsaeCar, ftcPits, sabacc, sailboatWater } from "@/content/images";
+import {
+  brick18BoardTop,
+  fsaeCar,
+  ftcPits,
+  sabacc,
+  sailboatWater,
+} from "@/content/images";
 import { pageMetadata } from "@/content/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -45,6 +51,23 @@ const areas: Area[] = [
     imageClass: "object-[center_62%]",
     alt: "Carnegie Mellon Formula SAE Electric car 46 on track in driverless configuration",
     meta: "3 write-ups",
+  },
+  {
+    href: "/projects/brick18",
+    kicker: "Carnegie Mellon Build18 · Nov 2026 – present",
+    title: "LEGO Assembly Robot Toolhead",
+    blurb:
+      "A robot that builds the LEGO model you design, for CMU's Build18 festival. I work on the toolhead: the gripper that has to let go of a brick without pulling it back off, and my first PCB, which drives it.",
+    skills: [
+      "Altium Designer",
+      "STM32",
+      "PCB Layout",
+      "Design for Manufacture",
+      "Mechanism Design",
+    ],
+    image: brick18BoardTop,
+    alt: "Top-side render of the Brick18 toolhead controller board",
+    meta: "2 write-ups",
   },
   {
     href: "/projects/ftc",

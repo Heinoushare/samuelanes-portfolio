@@ -71,10 +71,14 @@ function Branch({
 }) {
   return (
     <li className="flex flex-wrap items-center gap-y-2">
-      <span className="mr-0 text-xs uppercase tracking-[0.12em] text-muted">
-        {branch.label}
-      </span>
-      <span aria-hidden className="mx-2 w-3 border-t border-line sm:w-4" />
+      {branch.label ? (
+        <>
+          <span className="mr-0 text-xs uppercase tracking-[0.12em] text-muted">
+            {branch.label}
+          </span>
+          <span aria-hidden className="mx-2 w-3 border-t border-line sm:w-4" />
+        </>
+      ) : null}
       {branch.nodes.map((node, i) => (
         <span key={node.id} className="flex items-center">
           {i > 0 ? (

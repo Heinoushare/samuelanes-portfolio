@@ -140,6 +140,40 @@ export const timeline: TimelineTrunk[] = [
     ],
   },
   {
+    id: "brick18",
+    label: "Brick18",
+    title: "Brick18 Toolhead Controller",
+    href: "/projects/brick18",
+    period: "2026–present",
+    blurb: "Toolhead mechanics and electronics for a LEGO-building robot",
+    branches: [
+      {
+        id: "toolhead-design",
+        nodes: [
+          {
+            id: "toolhead-design",
+            label: "Toolhead",
+            title: "Toolhead and Gripper Design",
+            href: "/projects/brick18/toolhead-design",
+            period: "Nov 2026–",
+          },
+        ],
+      },
+      {
+        id: "pcb-design",
+        nodes: [
+          {
+            id: "pcb-design",
+            label: "PCB",
+            title: "Toolhead Controller Board",
+            href: "/projects/brick18/pcb-design",
+            period: "Nov–Dec 2026",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "cmr",
     label: "CMR",
     title: "Carnegie Mellon Racing",
@@ -227,12 +261,50 @@ export type ProjectTimelineNode = {
 
 export type ProjectTimelineBranch = {
   id: string;
-  label: string;
+  /** Names the lane. Omitted when the project is a single chain. */
+  label?: string;
   nodes: ProjectTimelineNode[];
 };
 
 /** Keyed by trunk id, so a project page looks up its own detail. */
 export const projectTimelines: Record<string, ProjectTimelineBranch[]> = {
+  brick18: [
+    {
+      id: "brick18",
+      nodes: [
+        {
+          id: "team-formed",
+          label: "Team Formed",
+          title: "Team formed, 6 October 2026",
+          date: "Oct 6, 2026",
+        },
+        {
+          id: "track2-interview",
+          label: "Track 2 Interview",
+          title: "Build18 Track 2 funding interview, 25 October 2026",
+          date: "Oct 25, 2026",
+        },
+        {
+          id: "ri-interview",
+          label: "Interviewed Ruixuan Liu",
+          title: "Met Ruixuan Liu of the CMU Robotics Institute, 3 November 2026",
+          date: "Nov 3, 2026",
+        },
+        {
+          id: "track2-approval",
+          label: "Track 2 Approval",
+          title: "Track 2 funding approved, 3 November 2026",
+          date: "Nov 3, 2026",
+        },
+        {
+          id: "design-started",
+          label: "PCB and Toolhead Design Started",
+          title: "PCB and toolhead design started",
+          date: "Nov 2026",
+        },
+      ],
+    },
+  ],
   cmr: [
     {
       id: "regen",

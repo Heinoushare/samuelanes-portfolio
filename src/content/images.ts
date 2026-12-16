@@ -1,3 +1,11 @@
+import brick18Board3d from "../../assets/brick18-board-3d.png";
+import brick18BoardBottom from "../../assets/brick18-board-bottom.png";
+import brick18BoardTop from "../../assets/brick18-board-top.png";
+import brick18GripperCycle from "../../assets/brick18-gripper-cycle.png";
+import brick18Layout from "../../assets/brick18-layout.png";
+import brick18Logo from "../../assets/brick18-logo.svg";
+import brick18RiInterview from "../../assets/brick18-ri-interview.webp";
+import brick18Schematic from "../../assets/brick18-schematic.png";
 import dlnCandidatesByStep from "../../assets/dln-candidates-by-step.jpg";
 import dlnChainComparison from "../../assets/dln-chain-comparison.jpg";
 import dlnChainRoots from "../../assets/dln-chain-roots.jpg";
@@ -52,6 +60,14 @@ import timerV2 from "../../assets/timer-v2.jpg";
 import timerV2Shell from "../../assets/timer-v2-shell.jpg";
 
 export {
+  brick18Board3d,
+  brick18BoardBottom,
+  brick18BoardTop,
+  brick18GripperCycle,
+  brick18Layout,
+  brick18Logo,
+  brick18RiInterview,
+  brick18Schematic,
   dlnCandidatesByStep,
   dlnChainComparison,
   dlnChainRoots,
