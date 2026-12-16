@@ -58,6 +58,8 @@ export default function SabaccPage() {
       <figure className="mt-10">
         <Image
           src={sabaccModern}
+          // already lossy at source; don't stack a second heavy re-encode on it
+          quality={95}
           alt="An eight-player Sabacc game on the current table layout"
           priority
           className="h-auto w-full border border-line bg-white"
@@ -101,6 +103,8 @@ export default function SabaccPage() {
       <figure className="mt-8">
         <Image
           src={sabaccArchitecture}
+          // line art: lossy re-encoding rings around thin strokes and text
+          unoptimized
           alt="Diagram: users load the Svelte interface, which calls Flask over HTTPS; live game data flows over WebSockets to Socket.IO; Flask stores data in SQLite"
           className="h-auto w-full border border-line bg-white p-4"
         />
@@ -192,6 +196,8 @@ export default function SabaccPage() {
         <figure className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end">
           <Image
             src={sabaccMobile}
+            // already lossy at source; don't stack a second heavy re-encode on it
+            quality={95}
             alt="The mobile layout of a Sabacc game using the Pescado card theme"
             className="h-auto w-44 shrink-0 border border-line"
           />

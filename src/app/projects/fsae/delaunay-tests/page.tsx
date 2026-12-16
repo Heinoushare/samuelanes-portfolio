@@ -296,6 +296,8 @@ export default function DelaunayTestsPage() {
         <figure className="mt-8">
           <Image
             src={dlnEvalSuite}
+            // line art: lossy re-encoding rings around thin strokes and text
+            unoptimized
             alt="The planner_eval suite report: overall mean score, pass and fail counts, failure mode breakdown, and a table of cases sorted by score"
             className="h-auto w-full border border-line bg-white"
           />

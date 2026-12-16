@@ -113,6 +113,8 @@ export default function DelaunayPage() {
         <figure>
           <Image
             src={dlnTriangulation}
+            // already lossy at source; don't stack a second heavy re-encode on it
+            quality={95}
             alt="Delaunay triangulation of a point set, with the circumcircle of each triangle drawn"
             className="h-auto w-full border border-line bg-white"
           />
@@ -125,6 +127,8 @@ export default function DelaunayPage() {
         <figure>
           <Image
             src={dlnGatesInterpolate}
+            // line art: lossy re-encoding rings around thin strokes and text
+            unoptimized
             alt="Diagram: cones triangulated, edge midpoints marked, then interpolated into a smooth midline"
             className="h-auto w-full border border-line bg-white"
           />
@@ -169,6 +173,8 @@ export default function DelaunayPage() {
           <figure className="mt-6">
             <Image
               src={dlnFailure}
+              // already lossy at source; don't stack a second heavy re-encode on it
+              quality={95}
               alt="Visualiser frame showing selected gates zig-zagging across the track instead of advancing along it"
               className="h-auto w-full border border-line"
             />
@@ -252,6 +258,8 @@ export default function DelaunayPage() {
         <figure className="mt-8">
           <Image
             src={dlnCandidatesByStep}
+            // already lossy at source; don't stack a second heavy re-encode on it
+            quality={95}
             alt="Visualiser frame with candidate edges colored by which chain step they were legal at, and the published midline in cyan"
             className="h-auto w-full border border-line"
           />
@@ -326,6 +334,8 @@ export default function DelaunayPage() {
           <figure className="mt-6">
             <Image
               src={dlnMidlineReversal}
+              // already lossy at source; don't stack a second heavy re-encode on it
+              quality={95}
               alt="Visualiser frame where the midline leaves a gate and re-enters it from the same side, doubling back"
               className="h-auto w-full border border-line"
             />
@@ -358,6 +368,8 @@ export default function DelaunayPage() {
         <figure className="mt-8">
           <Image
             src={dlnExteriorTriangle}
+            // line art: lossy re-encoding rings around thin strokes and text
+            unoptimized
             alt="Hand-drawn diagram of triangulated cones with an exterior triangle hatched along the outside of the track boundary"
             className="h-auto w-full border border-line bg-white"
           />
@@ -372,6 +384,8 @@ export default function DelaunayPage() {
           <figure>
             <Image
               src={dlnMeshBefore}
+              // already lossy at source; don't stack a second heavy re-encode on it
+              quality={95}
               alt="Full triangulation mesh including long slivers reaching to distant cones"
               className="h-auto w-full border border-line"
             />
@@ -383,6 +397,8 @@ export default function DelaunayPage() {
           <figure>
             <Image
               src={dlnMeshAfter}
+              // already lossy at source; don't stack a second heavy re-encode on it
+              quality={95}
               alt="Triangulation mesh after the quality filter, with slivers removed"
               className="h-auto w-full border border-line"
             />
@@ -563,6 +579,8 @@ export default function DelaunayPage() {
           <figure className="mt-6">
             <Image
               src={dlnChainSteps}
+              // line art: lossy re-encoding rings around thin strokes and text
+              unoptimized
               alt="Three panels showing a chain being built: each selected gate moves the reference point and heading that the next step is judged against"
               className="h-auto w-full border border-line bg-white"
             />
@@ -652,6 +670,8 @@ export default function DelaunayPage() {
         <figure className="mt-8">
           <Image
             src={dlnChainComparison}
+            // already lossy at source; don't stack a second heavy re-encode on it
+            quality={95}
             alt="Visualiser frame with three candidate chains, each labelled with its cost, reach and gate count; the winner highlighted"
             className="h-auto w-full border border-line"
           />
@@ -666,6 +686,8 @@ export default function DelaunayPage() {
         <figure className="mt-8">
           <Image
             src={dlnChainRoots}
+            // already lossy at source; don't stack a second heavy re-encode on it
+            quality={95}
             alt="Visualiser frame comparing a three-gate winning chain against a one-gate alternative with higher cost"
             className="h-auto w-full border border-line"
           />
@@ -819,6 +841,8 @@ export default function DelaunayPage() {
           <figure>
             <Image
               src={dlnTrackFoxgloveGood}
+              // line art: lossy re-encoding rings around thin strokes and text
+              unoptimized
               alt="Foxglove view of the solver picking a chain of eight gates at a cost of -18.8"
               className="h-auto w-full border border-line bg-ink"
             />
@@ -831,6 +855,8 @@ export default function DelaunayPage() {
           <figure>
             <Image
               src={dlnTrackFoxgloveFail}
+              // line art: lossy re-encoding rings around thin strokes and text
+              unoptimized
               alt="Foxglove view of the solver picking a single gate at a cost of 84.1"
               className="h-auto w-full border border-line bg-ink"
             />
@@ -846,6 +872,8 @@ export default function DelaunayPage() {
         <figure className="mt-10">
           <Image
             src={dlnTrackHairpin}
+            // line art: lossy re-encoding rings around thin strokes and text
+            unoptimized
             alt="Plot of a hairpin: cone positions, both track boundaries, and the centerline between them"
             className="h-auto w-full border border-line bg-white"
           />

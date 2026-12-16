@@ -150,6 +150,8 @@ export default function OnePedalRegenPage() {
       <figure className="mt-8">
         <Image
           src={fsaeMap}
+          // line art: lossy re-encoding rings around thin strokes and text
+          unoptimized
           alt="One-pedal map: torque request versus pedal position, and coast point versus speed"
           width={1560}
           height={660}
@@ -191,6 +193,8 @@ export default function OnePedalRegenPage() {
       <figure className="mt-8">
         <Image
           src={fsaeOverlay}
+          // line art: lossy re-encoding rings around thin strokes and text
+          unoptimized
           alt="Logged autocross window comparing actual throttle, recomputed one-pedal output, and brake position"
           width={1950}
           height={845}
