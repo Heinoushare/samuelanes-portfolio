@@ -21,10 +21,12 @@
 }
 
 /* The timeline renders as a horizontal rail only when the viewport is both
-   wide enough to fit it (the rail needs ~920px; max-w-5xl minus px-5 gives
-   984px at 64rem) and landscape-shaped. Anywhere else it falls back to the
-   vertical spine, which reflows to any width. */
-@custom-variant rail (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+   wide enough to hold it and landscape-shaped; anywhere else it falls back to
+   the vertical spine, which reflows to any width.
+   The rail is a diagram rather than prose, so at these sizes it is allowed to
+   bleed past the max-w-5xl text column (see Timeline.tsx). 72rem is the point
+   where there is margin outside the column for it to bleed into. */
+@custom-variant rail (@media (min-width: 72rem) and (min-aspect-ratio: 1/1));
 
 html {
   color-scheme: light;

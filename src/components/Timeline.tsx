@@ -322,10 +322,12 @@ function Rail({ active }: { active: TimelineActive }) {
   );
 
   return (
-    // The rail only renders where it fits, so this scrolls in practice only if
-    // the timeline grows wider than the content column later on.
-    <div className="-mx-5 overflow-x-auto px-5 pb-1">
-      <div className="flex w-max items-end gap-0">
+    // The rail is a diagram, not prose, so it bleeds past the text column to
+    // buy width the trunk list needs as it grows. overflow-x-auto remains the
+    // backstop: if the rail ever outgrows even this, it scrolls instead of
+    // clipping.
+    <div className="-mx-5 overflow-x-auto px-5 pb-1 rail:-mx-14">
+      <div className="mx-auto flex w-max items-end gap-0">
         {timeline.map((trunk, i) => (
           <RailTrunk
             key={trunk.id}
