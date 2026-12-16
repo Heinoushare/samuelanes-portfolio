@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  brick18Layout,
   fsaeCar,
   ftcPits,
   headshot,
@@ -129,36 +130,62 @@ export default function Home() {
 
         <Timeline className="mb-14" />
 
-        <Link href="/projects/fsae" className="group block">
-          <figure className="overflow-hidden border border-line bg-card">
-            <Image
-              src={fsaeCar}
-              alt="Carnegie Mellon Formula SAE Electric car 46 on track in driverless configuration"
-              width={2400}
-              height={1600}
-              priority
-              className="h-[min(34rem,70vh)] w-full object-cover object-[center_62%]"
-            />
-          </figure>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-accent">
-                Featured · Driverless Controls and Path Planning
-              </p>
-              <h2 className="mt-2 font-serif text-3xl text-ink">
-                Carnegie Mellon Racing
-              </h2>
-              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-                One-pedal regenerative braking, the vehicle dynamics work behind
-                it, and robust Delaunay edge selection for the driverless path
-                planner. Three write-ups.
-              </p>
-            </div>
-            <span className="text-sm text-accent underline underline-offset-4">
+        {/* The two current projects, given equal billing: taller images and
+            larger headings than the grid below so the pair reads as featured. */}
+        <div className="grid gap-10 md:grid-cols-2">
+          <Link href="/projects/fsae" className="group flex flex-col">
+            <figure className="overflow-hidden border border-line bg-card">
+              <Image
+                src={fsaeCar}
+                alt="Carnegie Mellon Formula SAE Electric car 46 on track in driverless configuration"
+                priority
+                className="h-72 w-full object-cover object-[center_62%] sm:h-96"
+              />
+            </figure>
+            <p className="mt-5 text-xs uppercase tracking-[0.14em] text-accent">
+              Driverless Controls and Path Planning
+            </p>
+            <h3 className="mt-2 font-serif text-3xl text-ink group-hover:underline">
+              Carnegie Mellon Racing
+            </h3>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">
+              One-pedal regenerative braking, the vehicle dynamics work behind
+              it, and robust Delaunay edge selection for the driverless path
+              planner. Three write-ups.
+            </p>
+            <span className="mt-3 inline-block text-sm text-accent underline underline-offset-4">
               See the work
             </span>
-          </div>
-        </Link>
+          </Link>
+
+          <Link href="/projects/brick18" className="group flex flex-col">
+            <figure className="overflow-hidden border border-line bg-card">
+              <Image
+                src={brick18Layout}
+                alt="Altium layout view of the Brick18 toolhead controller board, all layers visible"
+                priority
+                // line art: lossy re-encoding rings around thin strokes and text
+                unoptimized
+                className="h-72 w-full object-cover object-center sm:h-96"
+              />
+            </figure>
+            <p className="mt-5 text-xs uppercase tracking-[0.14em] text-accent">
+              Toolhead Mechanics and Electronics
+            </p>
+            <h3 className="mt-2 font-serif text-3xl text-ink group-hover:underline">
+              Brick18
+            </h3>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">
+              A robot that builds the LEGO model you design, for CMU&rsquo;s
+              Build18 festival. The gripper that has to let go of a brick
+              without pulling it back off, and my first PCB, which drives it.
+              Two write-ups.
+            </p>
+            <span className="mt-3 inline-block text-sm text-accent underline underline-offset-4">
+              See the work
+            </span>
+          </Link>
+        </div>
 
         <div className="mt-14 grid gap-10 md:grid-cols-2">
           <Link href="/projects/ftc" className="group">
