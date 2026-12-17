@@ -353,6 +353,7 @@ export const projectTimelines: Record<string, ProjectTimelineBranch[]> = {
           id: "delaunay-test-1025",
           label: "Track Testing",
           title: "Track test, 25 October 2026",
+          href: "/projects/fsae/delaunay-v0#track",
           date: "Oct 25, 2026",
         },
         {
@@ -373,6 +374,7 @@ export const projectTimelines: Record<string, ProjectTimelineBranch[]> = {
           id: "delaunay-test-1121",
           label: "Track Testing",
           title: "Track test, 21 November 2026",
+          href: "/projects/fsae/recursive-delaunay#track",
           date: "Nov 21, 2026",
         },
         {

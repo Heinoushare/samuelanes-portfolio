@@ -516,28 +516,67 @@ export default function RecursiveDelaunayPage() {
         </figure>
       </section>
 
-      <section className="mt-20 border-t border-line pt-10">
-        <h2 className="font-serif text-2xl text-ink">Limitations</h2>
+      <section
+        id="track"
+        className="mt-20 scroll-mt-20 border-t border-line pt-10"
+      >
+        <h2 className="font-serif text-2xl text-ink">At the Track</h2>
         <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-ink/90">
           <p>
-            The absolute scores on this page are low, and that is partly a
-            choice. The test corpus was built to be hard — deliberately
-            adversarial geometry, poses sampled at offsets and headings the car
-            would rarely actually hold. Arguably it is too hard, to the point
-            where it compresses the range and makes two decent algorithms
-            difficult to tell apart. A fairer corpus would be a better
-            instrument, and swapping one in costs nothing, since the harness
-            regenerates whatever it needs from whichever designs are in the
-            folder.
+            On 21 November we put the recursive solver on the car, four weeks
+            after the version before it{" "}
+            <Link
+              href="/projects/fsae/delaunay-v0#track"
+              className="text-accent underline-offset-4 hover:underline"
+            >
+              drove straight through a hairpin
+            </Link>{" "}
+            on its first run. This time it completed the lap.
           </p>
+        </div>
+
+        <figure className="mt-8">
+          <div className="aspect-video overflow-hidden border border-line bg-ink">
+            <iframe
+              title="The first full autocross lap planned by the recursive solver, 21 November 2026"
+              src={site.links.delaunayTrackLapEmbed}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            The first lap the planner completed on the car, 21 November 2026.
+          </figcaption>
+        </figure>
+
+        <figure className="mt-10">
+          <div className="aspect-video overflow-hidden border border-line bg-ink">
+            <iframe
+              title="A shorter, faster autocross segment planned by the recursive solver"
+              src={site.links.delaunayTrackSegmentEmbed}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            A shorter, faster segment from the same day of testing.
+          </figcaption>
+        </figure>
+
+        <div className="mt-8 space-y-4 text-[17px] leading-relaxed text-ink/90">
           <p>
-            None of these numbers are evidence about real cone noise, real
-            perception dropouts, or a real track. They come from synthetic
-            geometry and a simulator. The next check is a recorded run from the
-            car.
+            One lap on one course is not a validation campaign. It says the
+            planner holds together on real cones, with real perception feeding
+            it, which is the thing no corpus score could tell me. It does not
+            say the geometry that broke the old version is handled — the
+            harness still reproduces those cases, and they are still the ones
+            worth testing against.
           </p>
         </div>
       </section>
+
     </article>
   );
 }

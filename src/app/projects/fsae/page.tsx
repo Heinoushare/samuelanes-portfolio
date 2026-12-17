@@ -12,6 +12,7 @@ import {
 } from "@/content/images";
 import { ProjectTimeline } from "@/components/ProjectTimeline";
 import { pageMetadata } from "@/content/metadata";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Carnegie Mellon Racing",
@@ -156,7 +157,29 @@ export default function FsaeIndexPage() {
         </p>
       </header>
 
-      <section className="mt-12">
+      <figure className="mt-10 max-w-3xl">
+        <div className="aspect-video overflow-hidden border border-line bg-ink">
+          <iframe
+            title="The driverless car running an autocross segment under the recursive Delaunay planner"
+            src={site.links.delaunayTrackSegmentEmbed}
+            className="h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+        <figcaption className="mt-3 text-sm text-muted">
+          21 November 2026: the car driving a course it has no map of, choosing
+          its own path from cone positions alone.{" "}
+          <Link
+            href="/projects/fsae/recursive-delaunay#track"
+            className="text-accent underline-offset-4 hover:underline"
+          >
+            How it got there
+          </Link>
+        </figcaption>
+      </figure>
+
+      <section className="mt-16">
         <h2 className="text-xs uppercase tracking-[0.14em] text-muted">Roles</h2>
         <div className="mt-5 grid gap-6 sm:grid-cols-2">
           {roles.map((role) => (

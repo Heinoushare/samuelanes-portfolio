@@ -28,6 +28,11 @@ export const site = {
     delaunayTrackEmbed: "https://www.youtube-nocookie.com/embed/zqQKgBdF8H8",
     delaunayRecursive: "https://youtu.be/wx-zVqMnUao",
     delaunayRecursiveEmbed: "https://www.youtube-nocookie.com/embed/wx-zVqMnUao",
+    delaunayTrackLap: "https://youtu.be/Wq8Piopfu2A",
+    delaunayTrackLapEmbed: "https://www.youtube-nocookie.com/embed/Wq8Piopfu2A",
+    delaunayTrackSegment: "https://youtu.be/olRj7PGdBpo",
+    delaunayTrackSegmentEmbed:
+      "https://www.youtube-nocookie.com/embed/olRj7PGdBpo",
     samduino: "https://github.com/Heinoushare/SamDuino",
     timerV1Video: "https://youtu.be/m-bSZaWcbeI",
     timerV2Video: "https://youtu.be/LZfNnxXztLI",
