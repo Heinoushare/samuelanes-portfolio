@@ -155,7 +155,12 @@ function SpineTrunk({
 
       {trunk.branches.length > 0 ? (
         <ul className="mt-3 space-y-2.5">
-          {trunk.branches.map((branch) => (
+          {/* Reversed, like the trunks above: the spine reads newest-first all
+              the way down. This is also the rail's top-down lane order, since
+              the rail stacks the same array with flex-col-reverse. Nodes
+              *within* a branch stay in source order — they are a progression
+              (V0 → Testing → Recursive) and only read forwards. */}
+          {[...trunk.branches].reverse().map((branch) => (
             <SpineBranch
               key={branch.id}
               branch={branch}
@@ -170,14 +175,22 @@ function SpineTrunk({
 }
 
 function Spine({ active }: { active: TimelineActive }) {
+  // Newest trunk first. A vertical spine is read top-down, and `git log` — the
+  // thing this layout imitates — is itself reverse-chronological, so the most
+  // recent work leads instead of 2021 Arduino. Branches inside each trunk are
+  // reversed to match (see SpineTrunk), which also lines the spine up with the
+  // rail: the rail stacks its lanes with flex-col-reverse, so both layouts now
+  // read the same branch order from the top down.
+  const trunks = [...timeline].reverse();
+
   return (
     <ol className="relative">
-      {timeline.map((trunk, i) => (
+      {trunks.map((trunk, i) => (
         <SpineTrunk
           key={trunk.id}
           trunk={trunk}
           active={active}
-          isLast={i === timeline.length - 1}
+          isLast={i === trunks.length - 1}
         />
       ))}
     </ol>
