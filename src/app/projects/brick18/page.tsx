@@ -59,7 +59,7 @@ export default function Brick18Page() {
         status="In development · Demo Day Jan 2027"
       />
 
-      <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-relaxed text-ink/90">
+      <section className="mt-12 space-y-4 text-[17px] leading-relaxed text-ink/90">
         <h2 className="font-serif text-2xl text-ink">Build18</h2>
         <p>
           Build18 is Carnegie Mellon&rsquo;s student engineering festival. Teams
@@ -78,7 +78,7 @@ export default function Brick18Page() {
         </p>
       </section>
 
-      <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-relaxed text-ink/90">
+      <section className="mt-12 space-y-4 text-[17px] leading-relaxed text-ink/90">
         <h2 className="font-serif text-2xl text-ink">How It Works</h2>
         <p>
           The heavy computation runs on a laptop: a grid editor where the
